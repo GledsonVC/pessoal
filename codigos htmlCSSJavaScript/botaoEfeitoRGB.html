@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="pt-br">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Botão Efeito RBB circulo mouse</title>
+        <style>
+            * {
+                box-sizing: border-box;
+                margin: 0;
+                padding: 0;
+            }
+
+            body {
+                background-color: #202124;
+                /*caso fundo branco comente acima e adcione esse abaixo
+                    background-color: #f1f3f4;*/
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                height: 100vh;
+                font-family:
+                    system-ui,
+                    -apple-system,
+                    Arial,
+                    Helvetica,
+                    sans-serif;
+            }
+
+            /* Estrutura externa do botão (onde fica a borda brilhante) */
+            .botao {
+                position: relative;
+                border: none;
+                border-radius: 999px;
+                padding: 1.5px; /* Espessura da borda luminosa */
+                background: #444746; /* Cor padrão da borda sem hover */
+                cursor: pointer;
+                overflow: hidden;
+                outline: none;
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                transition:
+                    transform 0.15s ease,
+                    box-shadow 0.3s ease;
+                -webkit-tap-highlight-color: transparent;
+            }
+
+            .botao:active {
+                transform: scale(0.96);
+            }
+
+            /* Acessibilidade: destaque ao navegar pelo teclado (Tab) */
+            .botao:focus-visible {
+                box-shadow: 0 0 0 3px rgba(66, 133, 244, 0.5);
+            }
+
+            /* Brilho colorido da borda que segue o mouse */
+            .botao::before {
+                content: "";
+                position: absolute;
+                inset: 0;
+                background: radial-gradient(
+                    110px circle at var(--x, 50%) var(--y, 50%),
+                    #ea4335,
+                    /* Vermelho */ #fbbc05,
+                    /* Amarelo */ #34a853,
+                    /* Verde */ #4285f4,
+                    /* Azul */ transparent 80%
+                );
+                opacity: 0;
+                transition: opacity 0.35s ease;
+                pointer-events: none;
+            }
+
+            .botao:hover::before,
+            .botao:focus-visible::before {
+                opacity: 1;
+            }
+
+            /* Parte interna escura do botão */
+            .botao-inner {
+                position: relative;
+                z-index: 1;
+                background-color: #28292a;
+                color: #f1f3f4;
+                border-radius: 999px;
+                padding: 10px 22px;
+                display: flex;
+                align-items: center;
+                gap: 8px;
+                font-size: 14px;
+                font-weight: 500;
+                letter-spacing: 0.3px;
+                overflow: hidden;
+                user-select: none;
+            }
+
+            /* Garante que o texto fique sempre acima do brilho interno */
+            .botao-texto {
+                position: relative;
+                z-index: 2;
+                text-shadow: 0 1px 3px rgba(0, 0, 0, 0.75);
+            }
+
+            /* Brilho suave por dentro do botão ao passar o mouse */
+            .botao-inner::after {
+                content: "";
+                position: absolute;
+                inset: 0;
+                z-index: 1;
+                background: radial-gradient(
+                    85px circle at var(--x, 50%) var(--y, 50%),
+                    rgba(234, 67, 53, 0.22),
+                    rgba(251, 188, 5, 0.18),
+                    rgba(52, 168, 83, 0.18),
+                    rgba(66, 133, 244, 0.22),
+                    transparent 75%
+                );
+                opacity: 0;
+                transition: opacity 0.35s ease;
+                pointer-events: none;
+            }
+
+            .botao:hover .botao-inner::after,
+            .botao:focus-visible .botao-inner::after {
+                opacity: 1;
+            }
+        </style>
+    </head>
+    <body>
+        <!-- Botão -->
+        <button class="botao" id="btn">
+            <span class="botao-inner">
+                <span class="botao-texto">Botão Exemplo</span>
+            </span>
+        </button>
+
+        <script>
+            const btn = document.getElementById("btn");
+
+            // Atualiza as variáveis CSS --x e --y com a posição exata do mouse no botão
+            btn.addEventListener("mousemove", (e) => {
+                const rect = btn.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+
+                btn.style.setProperty("--x", `${x}px`);
+                btn.style.setProperty("--y", `${y}px`);
+            });
+        </script>
+    </body>
+</html>
