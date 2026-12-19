@@ -1,3 +1,3 @@
 ## Códigos Variados
 
-# Aqui há vários códigos de python, html, css, javascript, markdown etc
+# Aqui há vários códigos de python, html, css, javascript, markdown, C, etc
