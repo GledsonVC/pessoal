@@ -1,40 +1,54 @@
 from random import randint
 from time import sleep
-contJ = contC = 0
-print('VENCE QUEM FIZER 3 PONTOS')
-while (contC != 3) and (contJ != 3):
-  print('''Jokempo: [1]PEDRA [2]PAPEL [3]TESOURA''')
-  jogada = ['JOGADA INVÁLIDA', 'PEDRA', 'PAPEL', 'TESOURA']
-  j = int(input('Sua opção? '))
-  c = int(randint(1, 3))
-  # jokempo em 1 segungo
-  print('JO')
-  sleep(1)
-  print('KEM')
-  sleep(1)
-  print('PO!!!')
-  # Jogada pc e jogador
-  print('=='*20)
-  print('Maquina jogou: {}'.format(jogada[c]))
-  if j==1 or j==2 or j==3 :
-    print('Jogador jogou : {}'.format(jogada[j]))
-  else:
-    j = 0
-    print('Jogador jogou : {}'.format(jogada[j]))
-    print('=='*20)
-  # quem vence
-  if j==c:
-    print('EMPATOU')
-    contJ += 1
-    contC += 1
-    print('JOGADOR {} x {} MAQUINA'.format(contJ, contC))
-  elif j==0:
-    contC += 1
-    print('JOGADOR {} x {} MAQUINA'.format(contJ, contC))
-  elif (j==1 and c==2) or (j==2 and c==3) or (j==3 and c==1):
-    contC += 1
-    print('JOGADOR {} x {} MAQUINA'.format(contJ, contC))
-  elif (c==1 and j==2) or (c==2 and j==3) or (c==3 and j==1):
-    contJ += 1
-    print('JOGADOR {} x {} MAQUINA'.format(contJ, contC))
+
+pontoJogador = 0
+pontoComputador = 0
+print('\nVENCE QUEM FIZER 3 PONTOS')
+while (pontoJogador < 3) and (pontoComputador < 3):
+	emoji = ('\U0000270A', '\U0000270B', '\U0000270C\uFE0F', '\U0001F595')
+	print('''Sua opções:{}[ 0 ]PEDRA{}[ 1 ]PAPEL{} [ 2 ]TESOURA'''.format(emoji[0], emoji[1], emoji[2]))
+	opcoes = ('PEDRA', 'PAPEL', 'TESOURA', 'JOGADA INVÁLIDA') # opções possíveis no jogo
+	jogador = int(input('Qual a sua jogada? '))
+	if (str(jogador) in '012'):
+		print(emoji[jogador])
+	else:
+		print(emoji[3]) # jogada inválida
+	computador = int(randint(0, 2))
+	#Animação escrevendo JOKENPO com tempo
+	print('\n{}JO'.format(emoji[0]))
+	sleep(1)
+	print('{}KEM.'.format(emoji[1]))
+	sleep(1)
+	print('{} PO!!!\n'.format(emoji[2]))
+	# Amostra das jogas
+	print(5*'{}{}{} '.format(emoji[0], emoji[1], emoji[2]))
+	print('\U0001F916  Computador jogou:{} \033[31m{}\033[m'.format(emoji[computador], opcoes[computador]))
+	if (str(jogador) in '012'):
+		print('\U0001F600 Jogador jogou:    {} \033[32m{}\033[m'.format(emoji[jogador], opcoes[jogador]))
+	else:
+		print('\U0001F92C Jogador jogou:    {} \033[41m{}\033[m'.format(emoji[3], opcoes[3])) # JOGADA INVÁLIDA do jogador
+  	# LOGICA E PRINT NA TELA PARA VER QUEM GANHOU
+	print(5*'{}{}{} '.format(emoji[0], emoji[1], emoji[2]))
+	if jogador == computador:
+		pontoJogador += 1
+		pontoComputador += 1
+		print('\U0001F600\U0001F916 \033[7;37;40mEMPATE\033[m   	\U0001F916\U0001F600')
+		print('\033[7;37;40mJOGADOR {} x {} MAQUINA\033[m'.format(pontoJogador, pontoComputador))
+	elif ((jogador == 0 and computador == 1) or 
+	    (jogador == 1 and computador == 2) or 
+	    (jogador == 2 and computador == 0)):
+		pontoComputador += 1 
+		print('\U0001F916 \033[31mCOMPUTADOR VENCE\033[m')
+		print('JOGADOR {} x \033[31m{} MAQUINA\033[m'.format(pontoJogador, pontoComputador))
+	elif ((jogador == 0 and computador == 2) or 
+	      (jogador == 1 and computador == 0) or 
+		  (jogador == 2 and computador == 1)):
+		pontoJogador +=1
+		print('\U0001F973 \033[32mJOGADOR VENCE\033[m')
+		print('\033[32mJOGADOR {}\033[m x {} MAQUINA'.format(pontoJogador, pontoComputador))
+	else:
+		pontoComputador += 1
+		print('\U0001F916 \033[31mCOMPUTADOR VENCE\033[m')
+		print('JOGADOR {} x \033[31m{} MAQUINA\033[m'.format(pontoJogador, pontoComputador))
+	print()
 print('FIM DO JOGO.')
